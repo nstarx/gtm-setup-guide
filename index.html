@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTM Pipelines — Credentials &amp; Access Setup Guide</title>
+<meta name="description" content="Step-by-step guide for obtaining every credential the GTM automation pipelines need: Zoho CRM OAuth, Smartlead, Million Verifier, CloudTalk, DNS, and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14161c; --ink-2:#3a3f4a; --ink-3:#5a6070; --ink-4:#8a8f99;
+  --canvas:#f6f7f9; --surface:#fff; --surface-2:#fafbfc;
+  --line:#e4e6ea; --line-2:#eef0f4;
+  --rail:#14161c; --rail-2:#1d2027; --rail-line:#2a2e38;
+  --rail-ink:#e8eaef; --rail-ink-2:#9298a6; --rail-ink-3:#646b7a;
+  --brand:#2563eb; --brand-2:#1d4ed8; --brand-soft:#eef3ff;
+  --hot:#e0322f; --hot-soft:#fdecec; --hot-line:#f6cccb;
+  --amber:#c2740a; --amber-soft:#fdf3e3;
+  --emerald:#0e8a52; --emerald-soft:#e7f6ee;
+  --idle-soft:#f1f2f5;
+  --font:'Hanken Grotesk',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font-family:var(--font);background:var(--canvas);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+/* rail */
+.rail{background:var(--rail);color:var(--rail-ink);border-right:1px solid var(--rail-line);padding:28px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 22px 20px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(150deg,#3b82f6,#1d4ed8 70%);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(37,99,235,.5)}
+.brand h1{font-size:15px;margin:0;letter-spacing:-.01em}
+.brand .sub{font-family:var(--mono);font-size:10px;color:var(--rail-ink-3);letter-spacing:.08em}
+.toc{padding:0 14px}
+.toc-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rail-ink-3);margin:18px 10px 7px}
+.toc a{display:block;padding:6px 10px;border-radius:7px;color:var(--rail-ink-2);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc a:hover{background:var(--rail-2);color:var(--rail-ink)}
+.toc a .id{font-family:var(--mono);font-size:10.5px;font-weight:700;margin-right:7px;color:var(--rail-ink-3)}
+/* main */
+main{padding:46px 56px 90px;max-width:980px;min-width:0}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4)}
+h2.page-title{font-size:34px;letter-spacing:-.03em;margin:6px 0 10px;font-weight:800}
+.page-sub{font-size:15.5px;color:var(--ink-3);max-width:640px;margin:0 0 8px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.chip{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.03em;padding:3px 9px;border-radius:6px;background:var(--idle-soft);color:var(--ink-3)}
+.chip.b{background:var(--brand-soft);color:var(--brand-2)}
+.chip.g{background:var(--emerald-soft);color:#07673c}
+.chip.a{background:var(--amber-soft);color:#9a5a06}
+.chip.h{background:var(--hot-soft);color:#b3201d}
+.sect{margin-top:46px}
+.sect-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.sect-head h3{font-size:21px;letter-spacing:-.02em;margin:0;font-weight:700}
+.sect-head .meta{font-family:var(--mono);font-size:11px;color:var(--ink-4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,17,21,.04)}
+.card h4{margin:0 0 4px;font-size:16.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.card h4 .tag{font-family:var(--mono);font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--brand-soft);color:var(--brand-2);letter-spacing:.04em}
+.card h4 .tag.c{background:var(--emerald-soft);color:#07673c}
+.lab{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin:16px 0 6px;display:flex;align-items:center;gap:6px}
+.lab::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.msg{background:var(--surface-2);border-left:3px solid var(--brand);border-radius:0 8px 8px 0;padding:11px 15px;color:var(--ink-2);font-size:14px}
+.msg p{margin:6px 0}
+ol.steps{margin:6px 0 0;padding-left:22px}
+ol.steps li{margin:7px 0}
+ul.plain{margin:6px 0 0;padding-left:20px}
+ul.plain li{margin:5px 0}
+code{font-family:var(--mono);font-size:12.5px;background:var(--idle-soft);padding:1px 6px;border-radius:5px;color:var(--ink-2)}
+pre{background:#101218;color:#dde2ec;border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.6;margin:8px 0 0}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.note{background:var(--amber-soft);border:1px solid #f0dcb4;border-radius:9px;padding:10px 14px;font-size:13px;color:#7a4a06;margin-top:10px}
+.note.hot{background:var(--hot-soft);border-color:var(--hot-line);color:#7a1715}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th{text-align:left;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-4);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-4)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.rail{position:static;height:auto}main{padding:28px 20px 70px}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="rail">
+  <div class="brand">
+    <div class="brand-mark">G</div>
+    <div><h1>GTM Setup Guide</h1><div class="sub">credentials · access</div></div>
+  </div>
+  <nav class="toc">
+    <div class="toc-h">Start here</div>
+    <a href="#overview"><span class="id">∘</span>Overview</a>
+    <div class="toc-h">Exec manager / CRM admin</div>
+    <a href="#s1"><span class="id">S1</span>Zoho region &amp; edition</a>
+    <a href="#s2"><span class="id">S2</span>Zoho OAuth Self-Client</a>
+    <a href="#s3"><span class="id">S3</span>Zoho custom schema</a>
+    <a href="#s4"><span class="id">S4</span>Zoho API ceiling</a>
+    <a href="#s5"><span class="id">S5</span>Zoho Analytics IDs</a>
+    <a href="#s6"><span class="id">S6</span>Zoho sandbox</a>
+    <a href="#s7"><span class="id">S7</span>ZoomInfo</a>
+    <a href="#s8"><span class="id">S8</span>Vendor accounts &amp; keys</a>
+    <a href="#s9"><span class="id">S9</span>Outbound domain + DNS</a>
+    <a href="#s10"><span class="id">S10</span>Automation hosting</a>
+    <div class="toc-h">SDR lead / process owner</div>
+    <a href="#c1"><span class="id">C1</span>Current SDR workflow</a>
+    <a href="#c2"><span class="id">C2</span>P1/P2/P3 definitions</a>
+    <a href="#c3"><span class="id">C3</span>Meeting booking capture</a>
+    <a href="#c4"><span class="id">C4</span>Smartlead state + key</a>
+    <a href="#c5"><span class="id">C5</span>CloudTalk state + key</a>
+    <a href="#c6"><span class="id">C6</span>LinkedIn / Dripify</a>
+    <a href="#c7"><span class="id">C7</span>Opportunity flow</a>
+    <a href="#c8"><span class="id">C8</span>Suppression list</a>
+    <div class="toc-h">Reference</div>
+    <a href="#tbd"><span class="id">∘</span>Service inventory</a>
+    <a href="#env"><span class="id">∘</span>.env template</a>
+    <a href="#priority"><span class="id">∘</span>Request priority</a>
+  </nav>
+</aside>
+
+<main>
+  <div id="overview">
+    <div class="eyebrow">GTM automation pipelines</div>
+    <h2 class="page-title">Credentials &amp; Access Setup Guide</h2>
+    <p class="page-sub">Everything the automation pipelines need to run — who to ask, the exact message to send, the steps to generate each credential, and a test that proves it works.</p>
+    <div class="legend">
+      <span class="chip b">Ready message — copy-paste ask</span>
+      <span class="chip g">How to get it — generation steps</span>
+      <span class="chip a">What comes back — expected reply</span>
+      <span class="chip h">Acceptance test — proves it works</span>
+    </div>
+    <div class="note" style="margin-top:16px">Two roles are referenced throughout: the <strong>Exec Manager</strong> (CRM admin, broad system access, budget owner) and the <strong>SDR Lead</strong> (process owner, runs outbound day-to-day). Adapt the asks to whoever holds those hats in your org.</div>
+  </div>
+
+  <!-- ============ EXEC MANAGER ============ -->
+  <div class="sect">
+    <div class="sect-head"><h3>🟦 Asks for the Exec Manager (CRM admin)</h3><span class="meta">S1–S10</span></div>
+
+    <div class="card" id="s1">
+      <h4><span class="tag">S1</span>Confirm Zoho region &amp; edition</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>For the GTM integration with Zoho I need two quick things:</p>
+      <p>1. Which data center is our Zoho account in? (When you log in, is it <code>crm.zoho.com</code>, <code>.eu</code>, <code>.in</code>, or <code>.com.au</code>?)<br>
+      2. What edition do we have — Standard / Professional / Enterprise / Ultimate / Zoho One?</p>
+      <p>This decides the API URL + which features I can use (custom modules need Pro+, sandbox needs Enterprise+).</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>Region (US / EU / IN / AU)</li><li>Edition</li></ul>
+      <div class="lab">Where it goes</div>
+      <pre><code>ZOHO_BASE=https://www.zohoapis.&lt;region&gt;/crm/v6</code></pre>
+    </div>
+
+    <div class="card" id="s2">
+      <h4><span class="tag">S2</span>Zoho OAuth Self-Client (Client ID + Secret + Refresh Token)</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>So the automation can write into Zoho I need a Self-Client OAuth app. Two options:</p>
+      <p><strong>A)</strong> Grant me Admin access to api-console.zoho.com on our account and I'll create it (preferred — faster).<br>
+      <strong>B)</strong> You create it and send back: <code>Client ID</code>, <code>Client Secret</code>, <code>Refresh Token</code> with scope <code>ZohoCRM.modules.ALL,ZohoCRM.settings.ALL,ZohoCRM.users.READ,ZohoCRM.coql.READ</code>.</p></div>
+      <div class="lab">How to get it</div>
+      <ol class="steps">
+        <li>Go to <strong>api-console.zoho.com</strong> (match the data center from S1 — <code>.com</code> / <code>.eu</code> / <code>.in</code>).</li>
+        <li><strong>Add Client</strong> → choose <strong>Self Client</strong> → Create. Copy <code>Client ID</code> + <code>Client Secret</code>.</li>
+        <li>Tab <strong>Generate Code</strong> → paste scope (comma-separated, no spaces):<br><code>ZohoCRM.modules.ALL,ZohoCRM.settings.ALL,ZohoCRM.users.READ,ZohoCRM.coql.READ</code></li>
+        <li>Time Duration: <strong>10 minutes</strong> → <strong>Create</strong> → copy the <code>code</code> (valid 10 min — do the next step immediately).</li>
+        <li>Exchange the code for the refresh token:
+<pre><code>curl -X POST https://accounts.zoho.&lt;region&gt;/oauth/v2/token \
+  -d "grant_type=authorization_code" \
+  -d "client_id=&lt;CLIENT_ID&gt;" \
+  -d "client_secret=&lt;CLIENT_SECRET&gt;" \
+  -d "code=&lt;CODE&gt;"</code></pre></li>
+        <li>Save the <code>refresh_token</code> from the JSON reply. It <strong>does not expire</strong> while in periodic use (access tokens last 1h and are minted from it automatically).</li>
+      </ol>
+      <div class="note hot">⚠️ Gotcha we hit in practice: make sure the Self Client is created for <strong>Zoho CRM</strong>, not Zoho Recruit — the scopes look similar and a Recruit token returns <code>INVALID_OAUTH</code> on CRM endpoints.</div>
+      <div class="lab">What comes back</div>
+      <pre><code>CLIENT_ID=1000.xxxxxxxxxxxx
+CLIENT_SECRET=xxxxxxxxxxxxxxxx
+REFRESH_TOKEN=1000.xxxxx.xxxxx</code></pre>
+      <div class="lab">Acceptance test</div>
+      <pre><code># Exchange refresh → access token
+curl -X POST https://accounts.zoho.&lt;region&gt;/oauth/v2/token \
+  -d "grant_type=refresh_token" \
+  -d "client_id=$CLIENT_ID" \
+  -d "client_secret=$CLIENT_SECRET" \
+  -d "refresh_token=$REFRESH_TOKEN"
+# → returns access_token (1h)
+
+curl "https://www.zohoapis.&lt;region&gt;/crm/v6/Contacts?per_page=1" \
+  -H "Authorization: Zoho-oauthtoken $ACCESS_TOKEN"
+# → JSON with contacts or {data:[]}</code></pre>
+    </div>
+
+    <div class="card" id="s3">
+      <h4><span class="tag">S3</span>Zoho custom schema (modules / fields)</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>The pipelines need one custom module + a few new fields in Zoho:</p>
+      <p>1. <strong>New module:</strong> <code>Campaign_Memberships</code> (~22 fields)<br>
+      2. <strong>New fields on Contacts:</strong> <code>ZoomInfo_ID</code>, <code>Smartlead_Lead_ID</code>, <code>LinkedIn_URL</code><br>
+      3. <strong>New fields on Deals:</strong> <code>Source_Campaign</code>, <code>Source_Membership</code></p>
+      <p>Can you create these in prod, or point me at a sandbox where I create them and we promote after testing?</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>Confirmation: "done, created in prod" OR "create them in sandbox X"</li></ul>
+      <div class="note">Custom modules require <strong>Professional edition or higher</strong>. On Free/Standard the module-creation API returns <code>NOT_SUPPORTED</code> — this is a hard blocker we verified. Field limits on Free are also very low (a handful per module).</div>
+      <div class="lab">Acceptance test</div>
+      <pre><code>curl "https://www.zohoapis.&lt;region&gt;/crm/v6/settings/modules/Campaign_Memberships" \
+  -H "Authorization: Zoho-oauthtoken $ACCESS_TOKEN"
+# → 200 OK with module schema</code></pre>
+    </div>
+
+    <div class="card" id="s4">
+      <h4><span class="tag">S4</span>Zoho daily API ceiling</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>Two questions on Zoho API limits:</p>
+      <p>1. What's our daily API call ceiling (Standard ≈ 5k/day, Enterprise ≈ 50k/day)?<br>
+      2. What's the current average consumption (Settings → API → API Usage)?</p>
+      <p>Ingestion makes ~3 calls per contact — I want to be sure we don't throttle the CRM at volume.</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>Daily ceiling (e.g. 25000)</li><li>Current average use (e.g. ~3000/day)</li><li>Headroom = ceiling − usage</li></ul>
+    </div>
+
+    <div class="card" id="s5">
+      <h4><span class="tag">S5</span>Zoho Analytics — workspace + org IDs</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>For the weekly digest pipeline I need:</p>
+      <p>1. Is Zoho Analytics provisioned and connected to CRM via the native connector? (If not — should we turn it on?)<br>
+      2. If yes, send me: workspace ID + org ID.</p></div>
+      <div class="lab">How to get it</div>
+      <ol class="steps">
+        <li><strong>analytics.zoho.com</strong> → if CRM data isn't there yet: <strong>Data Sources → Zoho CRM</strong> → enable the native connector (first sync takes a while).</li>
+        <li>Open the workspace — the IDs are in the URL: <code>analytics.zoho.com/workspace/&lt;WORKSPACE_ID&gt;/view/&lt;VIEW_ID&gt;</code>.</li>
+        <li>Org ID: <strong>Settings → Organization Details</strong>.</li>
+        <li>API access reuses the S2 OAuth flow with scope <code>ZohoAnalytics.data.READ,ZohoAnalytics.metadata.READ</code>.</li>
+      </ol>
+      <div class="lab">What comes back</div>
+      <pre><code>ZOHO_ANALYTICS_WORKSPACE=1234567890
+ZOHO_ANALYTICS_ORGID=987654321</code></pre>
+    </div>
+
+    <div class="card" id="s6">
+      <h4><span class="tag">S6</span>Zoho sandbox</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>Do we have a sandbox / separate dev org in Zoho, or are we working directly in prod? Enterprise+ ships with a built-in sandbox. If we don't have one, two options:</p>
+      <p>1. Work in prod with test data (5–10 fake contacts tagged <code>[TEST]</code>)<br>
+      2. Enable sandbox or spin up a separate Free org for dev</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>Decision + sandbox access if it exists</li></ul>
+    </div>
+
+    <div class="card" id="s7">
+      <h4><span class="tag">S7</span>ZoomInfo — existing seat?</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>Do we have a ZoomInfo account today? If yes:</p>
+      <p>1. Who is the internal ZoomInfo admin?<br>
+      2. Can I get API credentials (username + client_id + private_key), or do we go with manual CSV export for now?</p>
+      <p>If we don't have ZoomInfo — for bootstrap, Apollo.io (~$49/month) works as a substitute with slightly lower data quality.</p></div>
+      <div class="lab">How to get it (if there's an account)</div>
+      <ul class="plain">
+        <li><strong>Manual path (v1, recommended):</strong> no credential needed — the admin exports a CSV (Contacts → Export) and it feeds the ingestion webhook. Done.</li>
+        <li><strong>API path (later):</strong> the ZoomInfo admin goes to <strong>admin portal → Integrations / API</strong> → creates an API user → sends <code>username</code> + <code>client_id</code> + <code>private_key</code> (JWT auth, docs at api.zoominfo.com). Needs the API add-on on the contract — check before promising.</li>
+      </ul>
+    </div>
+
+    <div class="card" id="s8">
+      <h4><span class="tag">S8</span>Existing vendor accounts &amp; keys</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>Before we buy new accounts — do we already have these active?</p>
+      <p>Smartlead · Million Verifier · RB2B / Bullseye · CloudTalk</p>
+      <p>If yes, send me the user/owner for each; if no, I need budget approval to create them (dev cost ~$5/mo, small prod ~$800/mo excluding ZoomInfo).</p></div>
+      <div class="lab">How to get each key — verified paths</div>
+      <table>
+        <tr><th>Vendor</th><th>Steps</th><th>Key format</th></tr>
+        <tr><td>Smartlead</td><td>app.smartlead.ai → <strong>Settings → API Keys</strong> → Create New → copy (shown once)</td><td><code>xxxxxxxx-..._xxxxxx</code></td></tr>
+        <tr><td>Million Verifier</td><td>app.millionverifier.com → <strong>API</strong> (left menu) → copy API Key. Pay-as-you-go works ($4.90/1k)</td><td>single token string</td></tr>
+        <tr><td>CloudTalk</td><td>my.cloudtalk.io → <strong>Settings → API Keys</strong> → Add API Key → copy <strong>Access Key ID</strong> + <strong>Secret</strong> (HTTP Basic <code>ID:Secret</code>)</td><td>two values, ID + Secret</td></tr>
+        <tr><td>RB2B</td><td>no key — webhook-push. Account at rb2b.com + pixel on the site, then Integrations → Webhooks → point at the automation URL</td><td>n/a</td></tr>
+      </table>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>List of currently active vendors + owner</li><li>Budget decision for whatever's missing</li></ul>
+    </div>
+
+    <div class="card" id="s9">
+      <h4><span class="tag">S9</span>Outbound domain + DNS</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>We CANNOT send cold email from the corporate domain directly (it cooks its reputation). I need:</p>
+      <p>1. Approval to buy a secondary domain (~$12/year)<br>
+      2. DNS access to configure SPF / DKIM / DMARC<br>
+      3. Who owns DNS today (GoDaddy / Cloudflare / Route 53 / other)?</p></div>
+      <div class="lab">How to get it (once there's DNS access)</div>
+      <ol class="steps">
+        <li>Buy the secondary domain at the existing registrar (~$12/yr).</li>
+        <li>Add the three DNS records (Smartlead shows the exact values under <strong>Email Accounts → domain → DNS setup</strong>):
+          <ul class="plain">
+            <li><strong>SPF</strong> (TXT on <code>@</code>): <code>v=spf1 include:_spf.google.com ~all</code> (plus the sending provider's include)</li>
+            <li><strong>DKIM</strong> (TXT, name + value generated by the email provider — Google Workspace: Admin console → Apps → Gmail → Authenticate email)</li>
+            <li><strong>DMARC</strong> (TXT on <code>_dmarc</code>): start permissive — <code>v=DMARC1; p=none; rua=mailto:dmarc@&lt;domain&gt;</code></li>
+          </ul></li>
+        <li>Verify with <code>dig TXT &lt;domain&gt;</code>, <code>dig TXT _dmarc.&lt;domain&gt;</code>, or mxtoolbox.com.</li>
+        <li>Then <strong>4–6 weeks of warmup</strong> at &lt;50 emails/day before real volume — non-negotiable, or the domain gets blacklisted.</li>
+      </ol>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>Domain purchase approval</li><li>DNS access or DNS owner contact</li></ul>
+    </div>
+
+    <div class="card" id="s10">
+      <h4><span class="tag">S10</span>Automation hosting (n8n)</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>The automation engine needs a host that external services (Smartlead, RB2B) can reach with webhooks. For prod I need:</p>
+      <p>1. An internal VM with Docker + a public HTTPS endpoint<br>
+      2. A subdomain with a valid TLS cert (e.g. Let's Encrypt)</p>
+      <p>Who's the DevOps contact and what's a realistic timeline?</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>DevOps contact + host decision</li></ul>
+    </div>
+  </div>
+
+  <!-- ============ SDR LEAD ============ -->
+  <div class="sect">
+    <div class="sect-head"><h3>🟩 Asks for the SDR Lead (process owner)</h3><span class="meta">C1–C8</span></div>
+
+    <div class="card" id="c1">
+      <h4><span class="tag c">C1</span>Current SDR workflow</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>Two baseline questions:</p>
+      <p>1. Where do you and the other SDRs actually work today? In the CRM UI, the outbound tool's inbox, a spreadsheet, a mix?<br>
+      2. How many hours/day in each?</p>
+      <p>The target is "SDRs work only out of the CRM queue". I want to know how big the gap is from reality.</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>Real map of tools + time per tool</li></ul>
+    </div>
+
+    <div class="card" id="c2">
+      <h4><span class="tag c">C2</span>P1/P2/P3 definitions</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>For the scoring to produce useful tasks, we need to define what each priority means here:</p>
+      <p><strong>P1 (call now):</strong> what signal exactly? (e.g. "positive reply" + "repeated opens in 24h")<br>
+      <strong>P2 (call today):</strong> example?<br>
+      <strong>P3 (call this week):</strong> example?</p>
+      <p>How do you decide today, instinctively, when to call vs. defer? I want to codify that.</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>Concrete rules per priority + examples</li></ul>
+    </div>
+
+    <div class="card" id="c3">
+      <h4><span class="tag c">C3</span>Meeting booking — how is it captured?</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>When you book a meeting with a prospect, how do you mark that in the CRM today? Checkbox? Stage change? Calendar integration? This is what triggers the handoff pipeline (outbound pause → Sales handoff), so it has to be unambiguous.</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>The exact field / action (e.g. "checkbox <code>Meeting_Booked</code> on Contact")</li><li>Who clicks (SDR, AE, automated?)</li></ul>
+    </div>
+
+    <div class="card" id="c4">
+      <h4><span class="tag c">C4</span>Smartlead — current state + key</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>Do you have access to Smartlead today?</p>
+      <p>1. How many campaigns are active / paused?<br>
+      2. What's the "default" campaign for new contacts? (I need the ID.)<br>
+      3. Has inbox warmup run — on which inbox(es)? For how long?<br>
+      4. Any webhooks configured already, or a clean slate?<br>
+      5. API key — do you have it, or should I pull it from the UI?</p></div>
+      <div class="lab">How to get it</div>
+      <ol class="steps">
+        <li><strong>API key:</strong> app.smartlead.ai → <strong>Settings → API Keys</strong> → <strong>Create New</strong> → copy immediately (shown once). Admin-level account required.</li>
+        <li><strong>Campaign ID:</strong> open the campaign in the UI — the ID is in the URL: <code>app.smartlead.ai/app/campaigns/&lt;ID&gt;</code>.</li>
+        <li><strong>Webhook for signal capture:</strong> inside the campaign → <strong>Webhooks</strong> → add the automation's event URL, tick <code>sent / opened / clicked / replied / unsubscribed / bounced</code>.</li>
+      </ol>
+      <div class="note">Tip from practice: leave the webhook "categories" field <strong>empty</strong> — the API rejects most values there.</div>
+      <div class="lab">What comes back</div>
+      <pre><code>SMARTLEAD_API_KEY=xxx
+SMARTLEAD_CAMPAIGN_ID=12345</code></pre>
+    </div>
+
+    <div class="card" id="c5">
+      <h4><span class="tag c">C5</span>CloudTalk — current state + key</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>For call logging:</p>
+      <p>1. Do you use CloudTalk today? Which plan?<br>
+      2. Is the native CRM integration on? (Settings → Integrations in CloudTalk)<br>
+      3. Recording on? Audio disclaimer on?<br>
+      4. Which CRM fields receive: duration, outcome, recording URL?</p></div>
+      <div class="lab">How to get it</div>
+      <ol class="steps">
+        <li><strong>API key (for click-to-call):</strong> my.cloudtalk.io → <strong>Settings → API Keys</strong> → <strong>Add API Key</strong> → copy <strong>Access Key ID</strong> + <strong>Access Key Secret</strong>. Auth is HTTP Basic with <code>ID:Secret</code>. (Verified in practice.)</li>
+        <li><strong>Native CRM integration (for call logging):</strong> my.cloudtalk.io → <strong>Integrations → Zoho CRM</strong> → connect via OAuth → map <code>Call_Duration</code>, <code>Outcome</code>, <code>Recording_URL</code>.</li>
+      </ol>
+      <div class="lab">Acceptance test</div>
+      <pre><code>curl -u "$CT_ID:$CT_SECRET" https://my.cloudtalk.io/api/agents/index.json
+# → 200 + JSON list of agents</code></pre>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>Integration status + list of mapped fields</li></ul>
+    </div>
+
+    <div class="card" id="c6">
+      <h4><span class="tag c">C6</span>LinkedIn — Dripify or manual?</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>LinkedIn signals are the most sensitive pipeline — real risk of account ban. Let's decide together:</p>
+      <p>1. Do you use Dripify today? On which account (personal or company)?<br>
+      2. How many connection requests/week on average?<br>
+      3. Recommendation: LinkedIn automation OFF at launch, until there's a dedicated company account + a clear playbook. On board?</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>Decision on the LinkedIn pipeline (off / on + plan)</li></ul>
+    </div>
+
+    <div class="card" id="c7">
+      <h4><span class="tag c">C7</span>Opportunity creation flow</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>When a meeting passes discovery and becomes an Opportunity (deal), what's the flow today?</p>
+      <p>1. Who creates the Opportunity in the CRM — SDR after the meeting, AE after first discovery, automatically on stage change?<br>
+      2. What required fields do you fill in (amount, source campaign, ICP fit…)?</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>Current flow + required fields</li></ul>
+    </div>
+
+    <div class="card" id="c8">
+      <h4><span class="tag c">C8</span>Suppression list &amp; unsubscribe</h4>
+      <div class="lab">Ready message</div>
+      <div class="msg"><p>Do you have a "do not contact" list today? Where does it live — in the outbound tool, in the CRM, in a spreadsheet?</p>
+      <p>It needs to sync across all systems; otherwise someone who unsubscribed 6 months ago re-enters the sequence.</p></div>
+      <div class="lab">What comes back</div>
+      <ul class="plain"><li>List location + format (CSV, tool UI, etc.)</li></ul>
+    </div>
+  </div>
+
+  <!-- ============ REFERENCE ============ -->
+  <div class="sect" id="tbd">
+    <div class="sect-head"><h3>🟨 Service inventory (ask before assuming)</h3></div>
+    <div class="card">
+      <table>
+        <tr><th>Service</th><th>Ask</th><th>Question</th></tr>
+        <tr><td>Smartlead</td><td>SDR Lead (cross-ref S8)</td><td>Active subscription?</td></tr>
+        <tr><td>Million Verifier</td><td>Exec Manager (S8)</td><td>Active subscription? Who pays?</td></tr>
+        <tr><td>RB2B</td><td>Exec Manager (S8)</td><td>Active account? Pixel on site?</td></tr>
+        <tr><td>CloudTalk</td><td>SDR Lead (C5)</td><td>Plan + integration status</td></tr>
+        <tr><td>ZoomInfo</td><td>Exec Manager (S7)</td><td>Account + admin</td></tr>
+        <tr><td>Dripify</td><td>SDR Lead (C6)</td><td>Personal vs company account</td></tr>
+        <tr><td>Slack workspace</td><td>Exec Manager or IT</td><td>Admin account for incoming webhook</td></tr>
+        <tr><td>DNS / domain</td><td>Exec Manager (S9)</td><td>Provider + access</td></tr>
+      </table>
+      <div class="lab">Slack webhook steps</div>
+      <ol class="steps">
+        <li><strong>api.slack.com/apps</strong> → Create New App → From scratch.</li>
+        <li><strong>Incoming Webhooks</strong> → enable → <strong>Add New Webhook to Workspace</strong> → pick the digest channel.</li>
+        <li>Copy the <code>https://hooks.slack.com/services/T…/B…/…</code> URL. That URL <strong>is</strong> the credential — treat it like a password.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sect" id="env">
+    <div class="sect-head"><h3>📋 .env template (fill in as replies come back)</h3></div>
+    <div class="card">
+<pre><code># Zoho (S1, S2)
+ZOHO_BASE=https://www.zohoapis.&lt;TBD&gt;/crm/v6
+ZOHO_CLIENT_ID=
+ZOHO_CLIENT_SECRET=
+ZOHO_REFRESH_TOKEN=
+# Access token is generated from the refresh, not hardcoded
+
+# Zoho Analytics (S5)
+ZOHO_ANALYTICS_WORKSPACE=
+ZOHO_ANALYTICS_ORGID=
+ZOHO_ANALYTICS_VIEW_FUNNEL=
+
+# Million Verifier (S8)
+MV_API_KEY=
+
+# Smartlead (C4)
+SMARTLEAD_API_KEY=
+SMARTLEAD_CAMPAIGN_ID=
+
+# CloudTalk (C5) — real dialing gated behind a flag
+CLOUDTALK_API_ID=
+CLOUDTALK_API_KEY=
+CLOUDTALK_DIAL_ENABLED=false
+
+# Slack (Exec Manager / IT)
+SLACK_GTM_WEBHOOK=
+
+# Email digest
+DIGEST_FROM_EMAIL=
+DIGEST_TO_EMAIL=</code></pre>
+    </div>
+  </div>
+
+  <div class="sect" id="priority">
+    <div class="sect-head"><h3>⏱️ Request priority (what to send first)</h3></div>
+    <div class="card">
+      <div class="lab">This week</div>
+      <ol class="steps">
+        <li>Exec Manager: <strong>S1 + S2</strong> (region + OAuth) — nothing else moves without this</li>
+        <li>Exec Manager: <strong>S6</strong> (sandbox) — decide where we work</li>
+        <li>Exec Manager: <strong>S8</strong> (vendor inventory) — know what to ask for next</li>
+        <li>SDR Lead: <strong>C1 + C2</strong> (SDR baseline + priority) — process foundation</li>
+      </ol>
+      <div class="lab">Next week</div>
+      <ol class="steps" start="5">
+        <li>Exec Manager: <strong>S3</strong> (schema) — after confirming sandbox vs prod</li>
+        <li>Exec Manager: <strong>S4</strong> (API ceiling) — sanity check</li>
+        <li>SDR Lead: <strong>C4 + C5</strong> (Smartlead + CloudTalk current state)</li>
+        <li>SDR Lead: <strong>C8</strong> (suppression list)</li>
+      </ol>
+      <div class="lab">In two weeks</div>
+      <ol class="steps" start="9">
+        <li>Exec Manager: <strong>S5 + S9 + S10</strong> (Analytics + domain + hosting)</li>
+        <li>Exec Manager: <strong>S7</strong> (ZoomInfo)</li>
+        <li>SDR Lead: <strong>C3 + C6 + C7</strong> (meeting flow + LinkedIn + opportunity)</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="footer">GTM automation pipelines — credentials &amp; access setup guide. No live credentials appear on this page; all values shown are placeholders.</div>
+</main>
+</div>
+</body>
+</html>
