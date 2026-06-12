@@ -95,7 +95,6 @@ td:first-child{font-weight:600;white-space:nowrap}
     <a href="#s2"><span class="id">S2</span>Zoho OAuth Self-Client</a>
     <a href="#s3"><span class="id">S3</span>Zoho custom schema</a>
     <a href="#s4"><span class="id">S4</span>Zoho API ceiling</a>
-    <a href="#s5"><span class="id">S5</span>Zoho Analytics IDs</a>
     <a href="#s6"><span class="id">S6</span>Zoho sandbox</a>
     <a href="#s7"><span class="id">S7</span>ZoomInfo</a>
     <a href="#s8"><span class="id">S8</span>Vendor accounts &amp; keys</a>
@@ -216,21 +215,8 @@ curl "https://www.zohoapis.&lt;region&gt;/crm/v6/Contacts?per_page=1" \
     </div>
 
     <div class="card" id="s5">
-      <h4><span class="tag">S5</span>Zoho Analytics — workspace + org IDs</h4>
-      <div class="lab">Ready message</div>
-      <div class="msg"><p>For the weekly digest pipeline I need:</p>
-      <p>1. Is Zoho Analytics provisioned and connected to CRM via the native connector? (If not — should we turn it on?)<br>
-      2. If yes, send me: workspace ID + org ID.</p></div>
-      <div class="lab">How to get it</div>
-      <ol class="steps">
-        <li><strong>analytics.zoho.com</strong> → if CRM data isn't there yet: <strong>Data Sources → Zoho CRM</strong> → enable the native connector (first sync takes a while).</li>
-        <li>Open the workspace — the IDs are in the URL: <code>analytics.zoho.com/workspace/&lt;WORKSPACE_ID&gt;/view/&lt;VIEW_ID&gt;</code>.</li>
-        <li>Org ID: <strong>Settings → Organization Details</strong>.</li>
-        <li>API access reuses the S2 OAuth flow with scope <code>ZohoAnalytics.data.READ,ZohoAnalytics.metadata.READ</code>.</li>
-      </ol>
-      <div class="lab">What comes back</div>
-      <pre><code>ZOHO_ANALYTICS_WORKSPACE=1234567890
-ZOHO_ANALYTICS_ORGID=987654321</code></pre>
+      <h4><span class="tag">S5</span><s>Zoho Analytics</s> — dropped</h4>
+      <p style="font-size:14px;color:var(--ink-2);margin:8px 0 0">Not needed: Zoho Analytics is a separate BI product. The operator console computes funnel/reporting directly from CRM + pipeline data, and the weekly digest reads the CRM via COQL. Zero extra cost, one less dependency. Revisit only if leadership wants self-serve BI dashboards inside Zoho itself.</p>
     </div>
 
     <div class="card" id="s6">
@@ -451,11 +437,6 @@ ZOHO_CLIENT_SECRET=
 ZOHO_REFRESH_TOKEN=
 # Access token is generated from the refresh, not hardcoded
 
-# Zoho Analytics (S5)
-ZOHO_ANALYTICS_WORKSPACE=
-ZOHO_ANALYTICS_ORGID=
-ZOHO_ANALYTICS_VIEW_FUNNEL=
-
 # Million Verifier (S8)
 MV_API_KEY=
 
@@ -496,7 +477,7 @@ DIGEST_TO_EMAIL=</code></pre>
       </ol>
       <div class="lab">In two weeks</div>
       <ol class="steps" start="9">
-        <li>Exec Manager: <strong>S5 + S9 + S10</strong> (Analytics + domain + hosting)</li>
+        <li>Exec Manager: <strong>S9 + S10</strong> (domain + hosting)</li>
         <li>Exec Manager: <strong>S7</strong> (ZoomInfo)</li>
         <li>SDR Lead: <strong>C3 + C6 + C7</strong> (meeting flow + LinkedIn + opportunity)</li>
       </ol>
